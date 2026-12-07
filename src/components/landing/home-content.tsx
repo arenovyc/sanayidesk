@@ -21,12 +21,14 @@ type HomeContentProps = {
   sessionLoggedIn: boolean;
   panelHref: string | null;
   showPlatformAdmin: boolean;
+  demoAlert?: string | null;
 };
 
 export function HomeContent({
   sessionLoggedIn,
   panelHref,
   showPlatformAdmin,
+  demoAlert = null,
 }: HomeContentProps) {
   return (
     <MarketingShell
@@ -36,6 +38,30 @@ export function HomeContent({
       tone="dark"
     >
       <main className="mx-auto w-full max-w-6xl px-4 pb-20 pt-10 md:pt-14">
+        {demoAlert ? (
+          <div
+            role="alert"
+            className="mb-8 rounded-2xl border border-amber-500/40 bg-amber-500/10 px-4 py-3 text-sm leading-6 text-amber-100"
+          >
+            <p className="font-medium text-amber-50">Demo açılamadı</p>
+            <p className="mt-1 text-amber-100/90">{demoAlert}</p>
+            <p className="mt-2">
+              <Link
+                href="/register/fresh"
+                className="font-medium text-white underline-offset-4 hover:underline"
+              >
+                {TRIAL_DAYS} gün ücretsiz dükkan aç
+              </Link>
+              {" · "}
+              <Link
+                href="/demo"
+                className="font-medium text-white underline-offset-4 hover:underline"
+              >
+                Demoyu yeniden dene
+              </Link>
+            </p>
+          </div>
+        ) : null}
         <section className="grid items-center gap-10 lg:grid-cols-2 lg:gap-12">
           <div>
             <p className="text-xs font-semibold tracking-[0.2em] text-amber-400/90">

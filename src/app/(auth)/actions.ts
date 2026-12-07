@@ -126,6 +126,11 @@ export async function registerAction(
   const supabase = await createServerSupabase();
   if (!supabase) return { error: MISSING_SUPABASE_ENV };
 
+  const acceptedTerms = formData.get("acceptTerms") === "1";
+  if (!acceptedTerms) {
+    return { error: "Devam etmek için kullanım şartlarını ve gizlilik metnini kabul et." };
+  }
+
   const emailRaw = String(formData.get("email") ?? "").trim();
   const passwordRaw = String(formData.get("password") ?? "");
   const wantsEmailSignup = Boolean(emailRaw && passwordRaw);

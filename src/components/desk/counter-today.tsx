@@ -2,7 +2,6 @@ import Link from "next/link";
 import { Package } from "lucide-react";
 import { CounterAcceptForm } from "@/components/desk/counter-accept-form";
 import { CounterSaleForm } from "@/components/desk/counter-sale-form";
-import { CounterStatusForm } from "@/components/desk/counter-status-form";
 import { JobRow } from "@/components/desk/job-row";
 import { JobSearch } from "@/components/desk/job-search";
 import { OnboardingChecklist } from "@/components/desk/onboarding-checklist";
@@ -92,7 +91,7 @@ export async function CounterToday({
         ) : (
           <ul className="flex flex-col gap-2">
             {board.jobs.map((job) => (
-              <li key={job.id} className="flex flex-col gap-2">
+              <li key={job.id} className="flex flex-col gap-1">
                 <JobRow
                   job={job}
                   tradeKind={tradeKind}
@@ -102,12 +101,12 @@ export async function CounterToday({
                 (job.status === "intake" ||
                   job.status === "in_progress" ||
                   job.status === "ready") ? (
-                  <div className={cn(surfaceCard, "px-4 py-3")}>
-                    <CounterStatusForm
-                      workOrderId={job.id}
-                      status={job.status}
-                    />
-                  </div>
+                  <Link
+                    href={`/jobs/${job.id}?tab=ozet`}
+                    className="px-1 text-xs font-medium text-neutral-500 underline-offset-4 hover:text-neutral-800 hover:underline"
+                  >
+                    Durum →
+                  </Link>
                 ) : null}
               </li>
             ))}

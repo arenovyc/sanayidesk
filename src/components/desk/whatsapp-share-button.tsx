@@ -2,6 +2,7 @@
 
 import { useTransition } from "react";
 import { logWhatsAppShareAction } from "@/app/(desk)/jobs/money-actions";
+import { Button } from "@/components/ui/button";
 import { waShareHref } from "@/lib/format/wa-phone";
 
 export function WhatsAppShareButton({
@@ -21,13 +22,15 @@ export function WhatsAppShareButton({
   const href = waShareHref(preview, phone);
 
   return (
-    <button
+    <Button
       type="button"
       disabled={pending}
+      variant={emphasized ? "default" : "outline"}
+      size={emphasized ? "lg" : "default"}
       className={
         emphasized
-          ? "inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-emerald-700 px-4 text-sm font-medium text-white disabled:opacity-50"
-          : "text-sm font-medium underline-offset-4 hover:underline disabled:opacity-50"
+          ? "min-h-12 w-full rounded-xl bg-emerald-700 text-white hover:bg-emerald-600"
+          : "min-h-11 rounded-xl"
       }
       onClick={() => {
         const fd = new FormData();
@@ -40,7 +43,7 @@ export function WhatsAppShareButton({
       }}
     >
       {pending ? "Açılıyor…" : label}
-    </button>
+    </Button>
   );
 }
 

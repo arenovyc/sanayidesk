@@ -31,7 +31,7 @@ export function DeskHeaderShell({ children }: { children: ReactNode }) {
         ref={ref}
         className="fixed inset-x-0 top-0 z-30 border-b border-neutral-200 bg-white print:hidden"
       >
-        <div className="pt-[max(47px,env(safe-area-inset-top,0px))]">
+        <div className="pt-[max(0.75rem,env(safe-area-inset-top,0px))]">
           {children}
         </div>
       </div>

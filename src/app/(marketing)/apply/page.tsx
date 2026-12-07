@@ -1,13 +1,16 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Suspense } from "react";
 import { ApplyForm } from "@/components/landing/apply-form";
 import { MarketingShell } from "@/components/landing/marketing-shell";
+import { Button } from "@/components/ui/button";
 import {
   getAuthUser,
   getSessionContext,
   isPlatformAdminEmail,
 } from "@/lib/auth/get-membership";
 import { homeForRole } from "@/lib/auth/roles";
+import { TRIAL_DAYS } from "@/lib/pricing";
 
 export const metadata: Metadata = {
   title: "Başvuru",
@@ -60,6 +63,14 @@ async function ApplyBody({
           Oto sanayi dükkanınız için deneme veya bilgilendirme — formu doldurun,
           24 saat içinde dönüş yapalım.
         </p>
+        <div className="rounded-xl border border-neutral-200 bg-neutral-50 px-4 py-3">
+          <p className="text-sm text-neutral-700">
+            Hemen başlamak istersen {TRIAL_DAYS} gün ücretsiz dükkan açabilirsin.
+          </p>
+          <Button asChild className="mt-3 w-full" size="lg">
+            <Link href="/register/fresh">Hemen dükkan aç</Link>
+          </Button>
+        </div>
         <ApplyForm success={success} />
       </main>
     </MarketingShell>

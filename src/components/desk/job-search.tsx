@@ -2,6 +2,7 @@
 
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
 import { useTransition } from "react";
+import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
 export function JobSearch({ placeholder }: { placeholder?: string }) {
@@ -30,15 +31,16 @@ export function JobSearch({ placeholder }: { placeholder?: string }) {
         name="q"
         defaultValue={current}
         placeholder={placeholder ?? "Plaka veya iş no"}
-        className="flex-1"
+        className="min-h-11 flex-1"
       />
-      <button
+      <Button
         type="submit"
+        variant="outline"
         disabled={pending}
-        className="min-h-11 rounded-xl border border-neutral-200 bg-white px-3 text-sm font-medium disabled:opacity-50"
+        className="min-h-11 rounded-xl"
       >
         Ara
-      </button>
+      </Button>
     </form>
   );
 }

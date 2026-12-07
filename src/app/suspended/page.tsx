@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { logoutAction } from "@/app/(auth)/actions";
 import { Button } from "@/components/ui/button";
-import { MONTHLY_PRICE_LABEL } from "@/lib/pricing";
+import { MONTHLY_PRICE_LABEL, PRICE_NOTE } from "@/lib/pricing";
 
 export default function SuspendedPage() {
   return (
@@ -13,7 +13,7 @@ export default function SuspendedPage() {
       </p>
       <p className="text-sm text-neutral-600">
         Yeniden açmak için WhatsApp veya havale ile yazın —{" "}
-        {MONTHLY_PRICE_LABEL}/ay (KDV dahil, kurucu fiyatı).
+        {MONTHLY_PRICE_LABEL}/ay ({PRICE_NOTE}).
       </p>
       <p className="text-sm">
         <Link

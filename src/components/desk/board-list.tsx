@@ -1,8 +1,7 @@
-import { CounterStatusForm } from "@/components/desk/counter-status-form";
+import Link from "next/link";
 import { JobRow } from "@/components/desk/job-row";
 import { EmptyState } from "@/components/ui/empty-state";
 import { statusLabelFor, type TradeProfile } from "@/lib/trade/profile";
-import { surfaceCard } from "@/lib/ui/surface";
 import { cn } from "@/lib/utils";
 import type { BoardCard } from "@/lib/work-orders/types";
 import {
@@ -54,7 +53,7 @@ export function BoardList({
           </h2>
           <ul className="flex flex-col gap-2">
             {group.cards.map((card) => (
-              <li key={card.id} className="flex flex-col gap-2">
+              <li key={card.id} className="flex flex-col gap-1">
                 <JobRow
                   job={card}
                   tradeKind={profile.kind}
@@ -65,13 +64,12 @@ export function BoardList({
                 (card.status === "intake" ||
                   card.status === "in_progress" ||
                   card.status === "ready") ? (
-                  <div className={cn(surfaceCard, "px-4 py-3")}>
-                    <CounterStatusForm
-                      workOrderId={card.id}
-                      status={card.status}
-                      labels={profile.statusLabels}
-                    />
-                  </div>
+                  <Link
+                    href={`/jobs/${card.id}?from=/board`}
+                    className="px-1 text-xs font-medium text-neutral-500 underline-offset-4 hover:text-neutral-800 hover:underline"
+                  >
+                    Durum →
+                  </Link>
                 ) : null}
               </li>
             ))}

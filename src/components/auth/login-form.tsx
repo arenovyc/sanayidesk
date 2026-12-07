@@ -71,7 +71,7 @@ export function LoginForm() {
       <p className="text-center text-sm text-neutral-500">
         Dükkanın yok mu?{" "}
         <Link
-          href="/register"
+          href="/register/fresh"
           className="font-medium text-neutral-950 underline-offset-4 hover:underline"
         >
           Dükkanı aç

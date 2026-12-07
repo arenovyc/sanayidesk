@@ -8,11 +8,12 @@ import {
 import { Button } from "@/components/ui/button";
 import { Sheet } from "@/components/ui/sheet";
 import { formatMoney } from "@/lib/format/money";
+import { statusLabelFor } from "@/lib/trade/profile";
+import type { TradeKind } from "@/lib/trade/kinds";
 import { toastError } from "@/lib/ui/toast";
 import { cn } from "@/lib/utils";
 import {
   allowedTransitions,
-  STATUS_LABELS,
   type WorkOrderStatus,
 } from "@/lib/work-orders/status";
 
@@ -26,12 +27,14 @@ export function JobStatusForm({
   status,
   remaining = 0,
   returnToOnCancel = "/today",
+  tradeKind,
 }: {
   id: string;
   status: WorkOrderStatus;
   remaining?: number;
   /** İş iptal edilince yönlendirme (varsayılan Bugün). */
   returnToOnCancel?: string;
+  tradeKind?: TradeKind | null;
 }) {
   const [state, action, pending] = useActionState(setWorkOrderStatusAction, initial);
   const next = allowedTransitions(status);
@@ -39,6 +42,7 @@ export function JobStatusForm({
     null,
   );
   const [setRemind, setSetRemind] = useState(true);
+  const label = (value: WorkOrderStatus) => statusLabelFor(tradeKind, value);
 
   useEffect(() => {
     if (state.error) toastError(state.error);
@@ -95,7 +99,7 @@ export function JobStatusForm({
           className={cn(chipBase, "bg-neutral-950 text-white")}
           aria-current="true"
         >
-          {STATUS_LABELS[status]}
+          {label(status)}
         </span>
         {openNext.map((value) => (
           <button
@@ -108,7 +112,7 @@ export function JobStatusForm({
             )}
             onClick={() => submitStatus(value)}
           >
-            {STATUS_LABELS[value]}
+            {label(value)}
           </button>
         ))}
         {canCancel ? (
@@ -121,7 +125,7 @@ export function JobStatusForm({
             )}
             onClick={() => submitStatus("cancelled")}
           >
-            {STATUS_LABELS.cancelled}
+            {label("cancelled")}
           </button>
         ) : null}
       </div>

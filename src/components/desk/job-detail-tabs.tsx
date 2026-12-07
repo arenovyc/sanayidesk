@@ -2,8 +2,11 @@
 
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import type { ReactNode } from "react";
+import { StatusBadge } from "@/components/ui/status-badge";
 import { cn } from "@/lib/utils";
+import type { TradeKind } from "@/lib/trade/kinds";
 import type { JobDetailTabDef, JobDetailTabId } from "@/lib/trade/profile";
+import type { WorkOrderStatus } from "@/lib/work-orders/status";
 
 const FALLBACK_TABS: JobDetailTabDef[] = [
   { id: "ozet", label: "Özet" },
@@ -19,11 +22,17 @@ export function JobDetailTabs({
   panels,
   tabs = FALLBACK_TABS,
   defaultTab = "ozet",
+  stickyTitle,
+  stickyStatus,
+  tradeKind,
 }: {
   summary: ReactNode;
   panels: Partial<Record<JobDetailTabId, ReactNode>>;
   tabs?: JobDetailTabDef[];
   defaultTab?: JobDetailTabId;
+  stickyTitle?: string;
+  stickyStatus?: WorkOrderStatus;
+  tradeKind?: TradeKind | null;
 }) {
   const searchParams = useSearchParams();
   const router = useRouter();
@@ -47,6 +56,16 @@ export function JobDetailTabs({
     <div className="flex flex-col gap-4">
       {summary}
       <div className="sticky top-[var(--desk-header-h,6.5rem)] z-10 -mx-4 border-b border-neutral-200 bg-white px-4 py-2">
+        {stickyTitle ? (
+          <div className="mb-2 flex min-w-0 items-center justify-between gap-2">
+            <p className="truncate font-mono text-sm font-semibold tracking-wide text-neutral-950">
+              {stickyTitle}
+            </p>
+            {stickyStatus ? (
+              <StatusBadge status={stickyStatus} tradeKind={tradeKind} />
+            ) : null}
+          </div>
+        ) : null}
         <div
           role="tablist"
           aria-label="İş emri bölümleri"

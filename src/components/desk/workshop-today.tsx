@@ -9,7 +9,6 @@ import {
   WhatsAppShareButton,
   WhatsAppShareHint,
 } from "@/components/desk/whatsapp-share-button";
-import { WorkshopQuickAccept } from "@/components/desk/workshop-quick-accept";
 import { OnboardingChecklist } from "@/components/desk/onboarding-checklist";
 import { PageHeader } from "@/components/shells/page-header";
 import { EmptyState } from "@/components/ui/empty-state";
@@ -83,8 +82,7 @@ export async function WorkshopToday({
         <h2 className="text-sm font-medium text-neutral-950">
           {profile.labels.acceptNoun}
         </h2>
-        <WorkshopQuickAccept tradeKind={tradeKind} />
-        <AcceptForm />
+        <AcceptForm tradeKind={tradeKind} />
       </section>
 
       <dl className="grid grid-cols-3 gap-2 text-center">

@@ -138,6 +138,33 @@ export function RegisterForm({
             ) : null}
           </p>
         )}
+        <label className="flex items-start gap-2.5 text-sm text-neutral-600">
+          <input
+            type="checkbox"
+            name="acceptTerms"
+            value="1"
+            required
+            className="mt-1 size-4 shrink-0 rounded border-neutral-300"
+          />
+          <span>
+            <Link
+              href="/terms"
+              className="font-medium text-neutral-950 underline-offset-4 hover:underline"
+              target="_blank"
+            >
+              Kullanım şartlarını
+            </Link>{" "}
+            ve{" "}
+            <Link
+              href="/privacy"
+              className="font-medium text-neutral-950 underline-offset-4 hover:underline"
+              target="_blank"
+            >
+              gizlilik metnini
+            </Link>{" "}
+            okudum, kabul ediyorum.
+          </span>
+        </label>
         {state.error ? (
           <div className="space-y-2" role="alert">
             <p className="text-sm text-red-700">{state.error}</p>

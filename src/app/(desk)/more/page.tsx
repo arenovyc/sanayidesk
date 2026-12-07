@@ -14,6 +14,7 @@ import {
   Wrench,
   type LucideIcon,
 } from "lucide-react";
+import { LogoutButton } from "@/components/logout-button";
 import { InstallAppCard } from "@/components/pwa/install-app-card";
 import { PageHeader } from "@/components/shells/page-header";
 import { requireDeskSession } from "@/lib/auth/get-membership";
@@ -165,9 +166,9 @@ export default async function MorePage() {
         </section>
       ))}
       <InstallAppCard />
-      <p className="text-center text-xs text-neutral-400">
-        Çıkış için üst çubuktaki Çıkış’ı kullan.
-      </p>
+      <div className="flex justify-center pt-2">
+        <LogoutButton className="min-h-11 px-4" />
+      </div>
     </div>
   );
 }

@@ -19,7 +19,7 @@ export function QuickPresets({
           type="button"
           name={name}
           onClick={() => onPick?.(preset.text)}
-          className="rounded-full border border-neutral-200 bg-white px-3 py-1.5 text-xs font-medium text-neutral-700 hover:border-neutral-400"
+          className="inline-flex min-h-10 items-center rounded-xl border border-neutral-200 bg-white px-3 text-xs font-medium text-neutral-700 hover:border-neutral-400"
         >
           {preset.label}
         </button>

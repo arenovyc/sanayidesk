@@ -28,7 +28,7 @@ function TopBarFallback() {
 function BottomNavFallback({ labels }: { labels: string[] }) {
   return (
     <nav className="fixed inset-x-0 bottom-0 z-20 border-t border-neutral-200 bg-white pb-[env(safe-area-inset-bottom)] print:hidden">
-      <ul className="mx-auto flex max-w-lg">
+      <ul className="mx-auto flex w-full max-w-lg md:max-w-5xl lg:max-w-7xl">
         {labels.map((label) => (
           <li key={label} className="flex-1">
             <div className="flex min-h-14 flex-col items-center justify-center gap-1 text-xs font-medium text-neutral-300">

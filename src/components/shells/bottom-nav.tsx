@@ -68,7 +68,7 @@ export function BottomNav({
 
   return (
     <nav className="fixed inset-x-0 bottom-0 z-20 border-t border-neutral-200 bg-white pb-[env(safe-area-inset-bottom)] print:hidden">
-      <ul className="mx-auto flex max-w-lg">
+      <ul className="mx-auto flex w-full max-w-lg md:max-w-5xl lg:max-w-7xl">
         {items.map((item) => {
           const active =
             pathname === item.href || pathname.startsWith(`${item.href}/`);

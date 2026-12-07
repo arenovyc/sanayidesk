@@ -223,6 +223,9 @@ export function CounterJobDetail({
     <JobDetailTabs
       summary={summary}
       tabs={jobDetailTabsFor(profile.kind)}
+      stickyTitle={job.plate || label}
+      stickyStatus={job.status}
+      tradeKind={profile.kind}
       panels={{
         ozet,
         is: isParca,

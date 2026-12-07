@@ -60,7 +60,7 @@ export function VehicleCheckupPanel({
                     type="button"
                     disabled={savingKey === item.key}
                     className={cn(
-                      "rounded-full px-2 py-0.5 text-[11px] font-medium",
+                      "inline-flex min-h-10 min-w-10 items-center justify-center rounded-xl px-2.5 text-xs font-medium",
                       current === level.value
                         ? level.className
                         : "border border-neutral-200 bg-white text-neutral-600 hover:bg-neutral-50",

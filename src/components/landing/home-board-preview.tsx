@@ -30,7 +30,7 @@ export function HomeBoardPreview() {
         <div className="mt-3 flex gap-1.5 overflow-x-auto pb-0.5">
           {[
             { label: "Kabul", n: 1, on: false },
-            { label: "Onay", n: 1, on: false },
+            { label: "Onay Bekliyor", n: 1, on: false },
             { label: "İçeride", n: 2, on: true },
             { label: "Parça", n: 1, on: false },
             { label: "Hazır", n: 1, on: false },
